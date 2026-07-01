@@ -8,6 +8,18 @@
 from sqlalchemy import Column, Integer, String
 from database import Base
 
+
+class InventoryItem(Base):
+    __tablename__ = "inventory_items"
+
+    id = Column(Integer, primary_key=True, index=True)
+    nama_barang = Column(String, nullable=False)
+    kategori = Column(String, nullable=True)
+    stok = Column(Integer, nullable=False, default=0)
+    harga = Column(Integer, nullable=False, default=0)
+    deskripsi = Column(String, nullable=True)
+
+
 # Class User merepresentasikan tabel bernama "users" di database.
 # Setiap atribut (id, username, dll) = satu kolom di tabel.
 class User(Base):

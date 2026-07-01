@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Inventaris Barang{% endblock %}
+
+{% block content %}
+<div class="card card-wide">
+    <h1>Inventaris Barang</h1>
+    <p class="subtitle">CRUD sederhana untuk mengelola data barang</p>
+
+    {% if request.query_params.get('success') %}
+    <div class="alert alert-success">Barang berhasil ditambahkan!</div>
+    {% endif %}
+
+    {% if request.query_params.get('updated') %}
+    <div class="alert alert-success">Barang berhasil diperbarui!</div>
+    {% endif %}
+
+    {% if request.query_params.get('deleted') %}
+    <div class="alert alert-success">Barang berhasil dihapus!</div>
+    {% endif %}
+
+    <div class="section-title">{{ "Edit Barang" if mode == "edit" else "Tambah Barang" }}</div>
+    <form method="post" action="{{ '/inventory/' ~ item.id ~ '/edit' if mode == 'edit' else '/inventory' }}">
+        <div class="form-group">
+            <label>Nama Barang</label>
+            <input type="text" name="nama_barang" value="{{ item.nama_barang if item else '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Kategori</label>
+            <input type="text" name="kategori" value="{{ item.kategori if item else '' }}">
+        </div>
+
+        <div class="form-group">
+            <label>Stok</label>
+            <input type="number" name="stok" value="{{ item.stok if item else '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Harga</label>
+            <input type="number" name="harga" value="{{ item.harga if item else '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Deskripsi</label>
+            <input type="text" name="deskripsi" value="{{ item.deskripsi if item else '' }}">
+        </div>
+
+        <button type="submit" class="btn btn-primary">{{ 'Simpan Perubahan' if mode == 'edit' else 'Tambah Barang' }}</button>
+    </form>
+
+    <hr class="divider">
+
+    <div class="section-title">Daftar Barang</div>
+    {% if items %}
+    <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="background:#f3f4f6; text-align:left;">
+                    <th style="padding:10px;">No</th>
+                    <th style="padding:10px;">Nama</th>
+                    <th style="padding:10px;">Kategori</th>
+                    <th style="padding:10px;">Stok</th>
+                    <th style="padding:10px;">Harga</th>
+                    <th style="padding:10px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr style="border-top:1px solid #eee;">
+                    <td style="padding:10px;">{{ loop.index }}</td>
+                    <td style="padding:10px;">{{ item.nama_barang }}</td>
+                    <td style="padding:10px;">{{ item.kategori or '-' }}</td>
+                    <td style="padding:10px;">{{ item.stok }}</td>
+                    <td style="padding:10px;">Rp {{ item.harga }}</td>
+                    <td style="padding:10px;">
+                        <a href="/inventory/{{ item.id }}/edit" style="color:#4f46e5; margin-right:8px;">Edit</a>
+                        <form action="/inventory/{{ item.id }}/delete" method="post" style="display:inline;" onsubmit="return confirm('Hapus barang ini?')">
+                            <button type="submit" style="background:none; border:none; color:#dc2626; cursor:pointer; padding:0;">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color:#666;">Belum ada data barang.</p>
+    {% endif %}
+
+    <div class="link-text">
+        <a href="/login">Kembali ke Login</a>
+    </div>
+</div>
+{% endblock %}
